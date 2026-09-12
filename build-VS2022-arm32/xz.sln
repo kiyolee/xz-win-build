@@ -169,6 +169,36 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "test_microlzma-static", "te
 		{0C10EB04-F9D4-4F41-97C1-2C7154B3D818} = {0C10EB04-F9D4-4F41-97C1-2C7154B3D818}
 	EndProjectSection
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "test_alone_decoder", "tests\test_alone_decoder\test_alone_decoder.vcxproj", "{F1A289E3-541E-4A81-B690-40D88FEC1211}"
+	ProjectSection(ProjectDependencies) = postProject
+		{1168C399-9B61-4A7E-821A-7E06DBEABD2D} = {1168C399-9B61-4A7E-821A-7E06DBEABD2D}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "test_alone_decoder-static", "tests\test_alone_decoder-static\test_alone_decoder-static.vcxproj", "{428FD5A6-3FD6-4C02-B041-F725AA387F0D}"
+	ProjectSection(ProjectDependencies) = postProject
+		{0C10EB04-F9D4-4F41-97C1-2C7154B3D818} = {0C10EB04-F9D4-4F41-97C1-2C7154B3D818}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "test_stream_buffer_decode", "tests\test_stream_buffer_decode\test_stream_buffer_decode.vcxproj", "{67B08C79-E16A-4409-B1CE-5CC37AC812C9}"
+	ProjectSection(ProjectDependencies) = postProject
+		{1168C399-9B61-4A7E-821A-7E06DBEABD2D} = {1168C399-9B61-4A7E-821A-7E06DBEABD2D}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "test_stream_buffer_decode-static", "tests\test_stream_buffer_decode-static\test_stream_buffer_decode-static.vcxproj", "{AEFBC74B-2D8F-4E7A-B6F8-5335609706A3}"
+	ProjectSection(ProjectDependencies) = postProject
+		{0C10EB04-F9D4-4F41-97C1-2C7154B3D818} = {0C10EB04-F9D4-4F41-97C1-2C7154B3D818}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "test_stream_buffer_encode", "tests\test_stream_buffer_encode\test_stream_buffer_encode.vcxproj", "{DE527243-4438-4D46-B11F-C5E1018DB3C6}"
+	ProjectSection(ProjectDependencies) = postProject
+		{1168C399-9B61-4A7E-821A-7E06DBEABD2D} = {1168C399-9B61-4A7E-821A-7E06DBEABD2D}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "test_stream_buffer_encode-static", "tests\test_stream_buffer_encode-static\test_stream_buffer_encode-static.vcxproj", "{6D12A457-BFDE-4432-81D0-AACE71280EEE}"
+	ProjectSection(ProjectDependencies) = postProject
+		{0C10EB04-F9D4-4F41-97C1-2C7154B3D818} = {0C10EB04-F9D4-4F41-97C1-2C7154B3D818}
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|ARM = Debug|ARM
@@ -311,6 +341,30 @@ Global
 		{07F980DD-AF34-4786-B19F-CD1F7162FD25}.Debug|ARM.Build.0 = Debug|ARM
 		{07F980DD-AF34-4786-B19F-CD1F7162FD25}.Release|ARM.ActiveCfg = Release|ARM
 		{07F980DD-AF34-4786-B19F-CD1F7162FD25}.Release|ARM.Build.0 = Release|ARM
+		{F1A289E3-541E-4A81-B690-40D88FEC1211}.Debug|ARM.ActiveCfg = Debug|ARM
+		{F1A289E3-541E-4A81-B690-40D88FEC1211}.Debug|ARM.Build.0 = Debug|ARM
+		{F1A289E3-541E-4A81-B690-40D88FEC1211}.Release|ARM.ActiveCfg = Release|ARM
+		{F1A289E3-541E-4A81-B690-40D88FEC1211}.Release|ARM.Build.0 = Release|ARM
+		{428FD5A6-3FD6-4C02-B041-F725AA387F0D}.Debug|ARM.ActiveCfg = Debug|ARM
+		{428FD5A6-3FD6-4C02-B041-F725AA387F0D}.Debug|ARM.Build.0 = Debug|ARM
+		{428FD5A6-3FD6-4C02-B041-F725AA387F0D}.Release|ARM.ActiveCfg = Release|ARM
+		{428FD5A6-3FD6-4C02-B041-F725AA387F0D}.Release|ARM.Build.0 = Release|ARM
+		{67B08C79-E16A-4409-B1CE-5CC37AC812C9}.Debug|ARM.ActiveCfg = Debug|ARM
+		{67B08C79-E16A-4409-B1CE-5CC37AC812C9}.Debug|ARM.Build.0 = Debug|ARM
+		{67B08C79-E16A-4409-B1CE-5CC37AC812C9}.Release|ARM.ActiveCfg = Release|ARM
+		{67B08C79-E16A-4409-B1CE-5CC37AC812C9}.Release|ARM.Build.0 = Release|ARM
+		{AEFBC74B-2D8F-4E7A-B6F8-5335609706A3}.Debug|ARM.ActiveCfg = Debug|ARM
+		{AEFBC74B-2D8F-4E7A-B6F8-5335609706A3}.Debug|ARM.Build.0 = Debug|ARM
+		{AEFBC74B-2D8F-4E7A-B6F8-5335609706A3}.Release|ARM.ActiveCfg = Release|ARM
+		{AEFBC74B-2D8F-4E7A-B6F8-5335609706A3}.Release|ARM.Build.0 = Release|ARM
+		{DE527243-4438-4D46-B11F-C5E1018DB3C6}.Debug|ARM.ActiveCfg = Debug|ARM
+		{DE527243-4438-4D46-B11F-C5E1018DB3C6}.Debug|ARM.Build.0 = Debug|ARM
+		{DE527243-4438-4D46-B11F-C5E1018DB3C6}.Release|ARM.ActiveCfg = Release|ARM
+		{DE527243-4438-4D46-B11F-C5E1018DB3C6}.Release|ARM.Build.0 = Release|ARM
+		{6D12A457-BFDE-4432-81D0-AACE71280EEE}.Debug|ARM.ActiveCfg = Debug|ARM
+		{6D12A457-BFDE-4432-81D0-AACE71280EEE}.Debug|ARM.Build.0 = Debug|ARM
+		{6D12A457-BFDE-4432-81D0-AACE71280EEE}.Release|ARM.ActiveCfg = Release|ARM
+		{6D12A457-BFDE-4432-81D0-AACE71280EEE}.Release|ARM.Build.0 = Release|ARM
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -344,6 +398,12 @@ Global
 		{8DF113B4-F4FC-4E01-973B-DB6AC32A3CC8} = {DB7257BC-9741-442A-A613-EFE10AE0A415}
 		{175EE4C6-EA94-484D-AD69-BC91BD1949A5} = {DB7257BC-9741-442A-A613-EFE10AE0A415}
 		{07F980DD-AF34-4786-B19F-CD1F7162FD25} = {DB7257BC-9741-442A-A613-EFE10AE0A415}
+		{F1A289E3-541E-4A81-B690-40D88FEC1211} = {DB7257BC-9741-442A-A613-EFE10AE0A415}
+		{428FD5A6-3FD6-4C02-B041-F725AA387F0D} = {DB7257BC-9741-442A-A613-EFE10AE0A415}
+		{67B08C79-E16A-4409-B1CE-5CC37AC812C9} = {DB7257BC-9741-442A-A613-EFE10AE0A415}
+		{AEFBC74B-2D8F-4E7A-B6F8-5335609706A3} = {DB7257BC-9741-442A-A613-EFE10AE0A415}
+		{DE527243-4438-4D46-B11F-C5E1018DB3C6} = {DB7257BC-9741-442A-A613-EFE10AE0A415}
+		{6D12A457-BFDE-4432-81D0-AACE71280EEE} = {DB7257BC-9741-442A-A613-EFE10AE0A415}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {7B22A952-E90D-435D-8580-37D8AD119187}
