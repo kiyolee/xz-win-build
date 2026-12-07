@@ -14,11 +14,13 @@ verbose=${verbose:-0}
 
 XZ_CMD=$bindir/xz.exe
 XZDEC_CMD=$bindir/xzdec.exe
+DECODE_BYTE_BY_BYTE_CMD=$bindir/decode_byte_by_byte.exe
 CONFIG_H=`dirname $0`/../win32/config.h
 
 # If both xz and xzdec were not built, skip this test.
 XZ=$XZ_CMD
 XZDEC=$XZDEC_CMD
+DECODE_BYTE_BY_BYTE=$DECODE_BYTE_BY_BYTE_CMD
 test -x "$XZ" || XZ=
 test -x "$XZDEC" || XZDEC=
 if test -z "$XZ$XZDEC"; then
@@ -99,7 +101,7 @@ do
 	esac
 
 	if test -z "$XZ" || "$XZ" $NO_WARN -dc "$I" > /dev/null; then
-    [ $verbose -gt 0 ] && echo "Good file succeeded: $I"
+		[ $verbose -gt 0 ] && echo "Good file succeeded: $I"
 		:
 	else
 		echo "Good file failed: $I"
@@ -107,10 +109,17 @@ do
 	fi
 
 	if test -z "$XZDEC" || "$XZDEC" $NO_WARN "$I" > /dev/null; then
-    [ $verbose -gt 0 ] && echo "Good file succeeded: $I"
+		[ $verbose -gt 0 ] && echo "Good file succeeded: $I"
 		:
 	else
 		echo "Good file failed: $I"
+		exit 1
+	fi
+
+	if "${DECODE_BYTE_BY_BYTE}" "$I" > /dev/null; then
+		:
+	else
+		[ $verbose -gt 0 ] && echo "decode_byte_by_byte failed: $I"
 		exit 1
 	fi
 done
@@ -120,8 +129,8 @@ do
 	if test -n "$XZ" && "$XZ" -dc "$I" > /dev/null 2>&1; then
 		echo "Bad file succeeded: $I"
 		exit 1
-  else
-    [ $verbose -gt 0 ] && echo "Bad file did fail: $I"
+	else
+		[ $verbose -gt 0 ] && echo "Bad file did fail: $I"
 	fi
 
 	# xzdec doesn't warn about unsupported check so skip this if any of
@@ -130,8 +139,8 @@ do
 			&& "$XZDEC" "$I" > /dev/null 2>&1; then
 		echo "Bad file succeeded: $I"
 		exit 1
-  else
-    [ $verbose -gt 0 ] && echo "Bad file did fail: $I"
+	else
+		[ $verbose -gt 0 ] && echo "Bad file did fail: $I"
 	fi
 done
 
@@ -141,15 +150,15 @@ if test -n "$XZ" && "$XZ" -l "$I" > /dev/null 2>&1; then
 	echo "Bad file succeeded with xz -l: $I"
 	exit 1
 else
-  [ $verbose -gt 0 ] && echo "Bad file did fail with xz -l: $I"
+	[ $verbose -gt 0 ] && echo "Bad file did fail with xz -l: $I"
 fi
 
 # Test that integer overflow in --list totals is caught.
 # It should succeed when the file is passed twice to xz -l and
 # fail when passed thrice.
 I="$srcdir/files/bad-1-index-huge-uncomp.xz"
-if test -n "$XZ" && "$XZ" -l "$I" "$I" > /dev/null 2>&1; then
-  [ $verbose -gt 0 ] && echo "xz -l expectedly did fail when the file was used twice: $I"
+if test -z "$XZ" || "$XZ" -l "$I" "$I" > /dev/null 2>&1; then
+	[ $verbose -gt 0 ] && echo "xz -l expectedly did fail when the file was used twice: $I"
 	:
 else
 	echo "xz -l unexpectedly failed when the file was used twice: $I"
@@ -159,7 +168,7 @@ if test -n "$XZ" && "$XZ" -l "$I" "$I" "$I" > /dev/null 2>&1; then
 	echo "xz -l unexpectedly succeeded when the file was used thrice: $I"
 	exit 1
 else
-  [ $verbose -gt 0 ] && echo "xz -l expectedly did fail when the file was used thrice: $I"
+	[ $verbose -gt 0 ] && echo "xz -l expectedly did fail when the file was used thrice: $I"
 fi
 
 for I in "$srcdir"/files/unsupported-*.xz
@@ -170,15 +179,15 @@ do
 	if test -n "$XZ" && "$XZ" -dc "$I" > /dev/null 2>&1; then
 		echo "Unsupported file succeeded: $I"
 		exit 1
-  else
-    [ $verbose -gt 0 ] && echo "Unsupported file did fail: $I"
+	else
+		[ $verbose -gt 0 ] && echo "Unsupported file did fail: $I"
 	fi
 done
 
 # Test that this passes with --no-warn (-Q).
 I="$srcdir/files/unsupported-check.xz"
 if test -z "$XZ" || "$XZ" -dcqQ "$I" > /dev/null; then
-  [ $verbose -gt 0 ] && echo "Unsupported file succeeded with xz -Q: $I"
+	[ $verbose -gt 0 ] && echo "Unsupported file succeeded with xz -Q: $I"
 	:
 else
 	echo "Unsupported file failed with xz -Q: $I"
@@ -186,7 +195,7 @@ else
 fi
 
 if test -z "$XZDEC" || "$XZDEC" -qQ "$I" > /dev/null; then
-  [ $verbose -gt 0 ] && echo "Unsupported file succeeded with xzdec -Q: $I"
+	[ $verbose -gt 0 ] && echo "Unsupported file succeeded with xzdec -Q: $I"
 	:
 else
 	echo "Unsupported file failed with xzdec -Q: $I"
@@ -201,10 +210,17 @@ fi
 for I in "$srcdir"/files/good-*.lzma
 do
 	if test -z "$XZ" || "$XZ" -dc "$I" > /dev/null; then
-    [ $verbose -gt 0 ] && echo "Good file succeeded: $I"
+		[ $verbose -gt 0 ] && echo "Good file succeeded: $I"
 		:
 	else
 		echo "Good file failed: $I"
+		exit 1
+	fi
+
+	if "${DECODE_BYTE_BY_BYTE}" "$I" > /dev/null; then
+		:
+	else
+		[ $verbose -gt 0 ] && echo "decode_byte_by_byte failed: $I"
 		exit 1
 	fi
 done
@@ -214,8 +230,8 @@ do
 	if test -n "$XZ" && "$XZ" -dc "$I" > /dev/null 2>&1; then
 		echo "Bad file succeeded: $I"
 		exit 1
-  else
-    [ $verbose -gt 0 ] && echo "Bad file did fail: $I"
+	else
+		[ $verbose -gt 0 ] && echo "Bad file did fail: $I"
 	fi
 done
 
@@ -228,12 +244,24 @@ if have_feature LZIP_DECODER ".lz files" ; then
 	for I in "$srcdir"/files/good-*.lz
 	do
 		if test -z "$XZ" || "$XZ" -dc "$I" > /dev/null; then
-      [ $verbose -gt 0 ] && echo "Good file succeeded: $I"
+			[ $verbose -gt 0 ] && echo "Good file succeeded: $I"
 			:
 		else
 			echo "Good file failed: $I"
 			exit 1
 		fi
+
+		case $I in
+			*trailing*) ;;
+			*)
+				if "${DECODE_BYTE_BY_BYTE}" "$I" > /dev/null; then
+					:
+				else
+					[ $verbose -gt 0 ] && echo "decode_byte_by_byte failed: $I"
+					exit 1
+				fi
+				;;
+		esac
 	done
 
 	for I in "$srcdir"/files/bad-*.lz "$srcdir"/files/unsupported-*.lz
@@ -241,8 +269,8 @@ if have_feature LZIP_DECODER ".lz files" ; then
 		if test -n "$XZ" && "$XZ" -dc "$I" > /dev/null 2>&1; then
 			echo "Bad file succeeded: $I"
 			exit 1
-    else
-      [ $verbose -gt 0 ] && echo "Bad file did fail: $I"
+		else
+			[ $verbose -gt 0 ] && echo "Bad file did fail: $I"
 		fi
 	done
 fi
