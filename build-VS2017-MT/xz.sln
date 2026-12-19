@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 15
-VisualStudioVersion = 15.0.33919.361
+VisualStudioVersion = 15.0.35213.121
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "liblzma-static", "liblzma-static\liblzma-static.vcxproj", "{0C10EB04-F9D4-4F41-97C1-2C7154B3D818}"
 EndProject
@@ -225,10 +225,10 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "decode_byte_by_byte", "test
 	EndProjectSection
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "decode_byte_by_byte-static", "tests\decode_byte_by_byte-static\decode_byte_by_byte-static.vcxproj", "{A784E8BD-6E18-4108-8FE5-6C65B392AD7F}"
-EndProject
 	ProjectSection(ProjectDependencies) = postProject
 		{0C10EB04-F9D4-4F41-97C1-2C7154B3D818} = {0C10EB04-F9D4-4F41-97C1-2C7154B3D818}
 	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
